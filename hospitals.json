@@ -1,0 +1,92 @@
+[
+  {
+    "name": "Dhaka Medical College Hospital",
+    "ambulance": "10111",
+    "location": "Dhaka",
+    "type": "Government"
+  },
+  {
+    "name": "Square Hospital",
+    "ambulance": "09666-710678",
+    "location": "Dhaka",
+    "type": "Private"
+  },
+  {
+    "name": "United Hospital",
+    "ambulance": "10666",
+    "location": "Dhaka",
+    "type": "Private"
+  },
+  {
+    "name": "Labaid Hospital",
+    "ambulance": "09666-710282",
+    "location": "Dhaka",
+    "type": "Private"
+  },
+  {
+    "name": "Apollo Hospitals Dhaka",
+    "ambulance": "10606",
+    "location": "Dhaka",
+    "type": "Private"
+  },
+  {
+    "name": "Bangladesh Specialized Hospital",
+    "ambulance": "09666-710500",
+    "location": "Dhaka",
+    "type": "Private"
+  },
+  {
+    "name": "Evercare Hospital Dhaka",
+    "ambulance": "10678",
+    "location": "Dhaka",
+    "type": "Private"
+  },
+  {
+    "name": "Ibn Sina Hospital",
+    "ambulance": "09666-710667",
+    "location": "Dhaka",
+    "type": "Private"
+  },
+  {
+    "name": "Chittagong Medical College Hospital",
+    "ambulance": "01819-211122",
+    "location": "Chittagong",
+    "type": "Government"
+  },
+  {
+    "name": "National Heart Foundation",
+    "ambulance": "09666-771111",
+    "location": "Dhaka",
+    "type": "Specialized"
+  },
+  {
+    "name": "BIRDEM General Hospital",
+    "ambulance": "09666-710204",
+    "location": "Dhaka",
+    "type": "Specialized"
+  },
+  {
+    "name": "Mugda Medical College Hospital",
+    "ambulance": "01777-776622",
+    "location": "Dhaka",
+    "type": "Government"
+  },
+  {
+    "name": "Popular Medical College Hospital",
+    "ambulance": "09666-710152",
+    "location": "Dhaka",
+    "type": "Private"
+  },
+  {
+    "name": "Anwer Khan Modern Medical College",
+    "ambulance": "09666-710611",
+    "location": "Dhaka",
+    "type": "Private"
+  },
+  {
+    "name": "Holy Family Red Crescent Hospital",
+    "ambulance": "01713-038668",
+    "location": "Dhaka",
+    "type": "Private"
+  }
+]

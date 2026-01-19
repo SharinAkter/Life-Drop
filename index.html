@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Life Drop - Blood Donation</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+    <!-- Login/Signup Section -->
+    <div class="main" id="authSection">
+        
+        <!-- Left Side - Logo and Info -->
+        <div class="left-side">
+            <img src="logo.png" alt="Life Drop Logo" class="logo">
+            <h1>Life Drop</h1>
+            <p>Connecting Lives Through Blood Donation</p>
+        </div>
+
+        <!-- Login/Signup Forms -->
+        <div class="right-side">
+            
+            <!-- Login Form (Shows First) -->
+            <div class="form-box" id="loginForm">
+                <h2>Login</h2>
+                
+                <input type="email" placeholder="Email" id="loginEmail">
+                <input type="password" placeholder="Password" id="loginPassword">
+                
+                <button onclick="login()">Login</button>
+                
+                <button type="button" onclick="showEmergency()" class="emergency-btn">🚨 Emergency Numbers</button>
+                
+                <p>Don't have an account? <a href="#" onclick="showSignup()">Sign Up</a></p>
+            </div>
+
+            <!-- Signup Form (Hidden First) -->
+            <div class="form-box" id="signupForm" style="display: none;">
+                <h2>Sign Up</h2>
+                
+                <input type="text" placeholder="First Name" id="firstName">
+                <input type="text" placeholder="Last Name" id="lastName">
+                <input type="email" placeholder="Email" id="signupEmail">
+                <input type="tel" placeholder="Phone Number" id="phone">
+                
+                <select id="bloodGroup">
+                    <option value="">Select Blood Group</option>
+                    <option value="A+">A+</option>
+                    <option value="A-">A-</option>
+                    <option value="B+">B+</option>
+                    <option value="B-">B-</option>
+                    <option value="AB+">AB+</option>
+                    <option value="AB-">AB-</option>
+                    <option value="O+">O+</option>
+                    <option value="O-">O-</option>
+                </select>
+                
+                <input type="password" placeholder="Password" id="signupPassword">
+                <input type="password" placeholder="Confirm Password" id="confirmPassword">
+                
+                <button onclick="signup()">Sign Up</button>
+                
+                <button type="button" onclick="showEmergency()" class="emergency-btn">🚨 Emergency Numbers</button>
+                
+                <p>Already have an account? <a href="#" onclick="showLogin()">Login</a></p>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Dashboard Section (After Login) -->
+    <div class="dashboard" id="dashboardSection" style="display: none;">
+        
+        <!-- Header -->
+        <div class="dashboard-header">
+            <h1>Life Drop</h1>
+            <div class="user-info">
+                <span id="welcomeUser">Welcome, User</span>
+                <button onclick="logout()" class="logout-btn">Logout</button>
+            </div>
+        </div>
+
+        <!-- Tab Navigation -->
+        <div class="tab-navigation">
+            <button class="tab-btn active" onclick="showTab('donorTab')">Donor Registration</button>
+            <button class="tab-btn" onclick="showTab('requestTab')">Request Blood</button>
+        </div>
+
+        <!-- Donor Registration Tab -->
+        <div class="tab-content" id="donorTab">
+            <div class="form-container">
+                <h2>Register as Donor</h2>
+                
+                <form id="donorForm">
+                    <div class="form-grid">
+                        <input type="text" placeholder="Name" id="donorName" required>
+                        <input type="number" placeholder="Age" id="donorAge" min="18" max="65" required>
+                        
+                        <select id="donorGender" required>
+                            <option value="">Select Gender</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Other">Other</option>
+                        </select>
+                        
+                        <input type="text" placeholder="Address" id="donorAddress" required>
+                        
+                        <select id="donorBloodGroup" required>
+                            <option value="">Select Blood Group</option>
+                            <option value="A+">A+</option>
+                            <option value="A-">A-</option>
+                            <option value="B+">B+</option>
+                            <option value="B-">B-</option>
+                            <option value="AB+">AB+</option>
+                            <option value="AB-">AB-</option>
+                            <option value="O+">O+</option>
+                            <option value="O-">O-</option>
+                        </select>
+                        
+                        <input type="tel" placeholder="Contact" id="donorPhone" required>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn">Register as Donor</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Request Blood Tab -->
+        <div class="tab-content" id="requestTab" style="display: none;">
+            <div class="form-container">
+                <h2>Request Blood</h2>
+                
+                <div class="search-section">
+                    <select id="searchBloodGroup">
+                        <option value="">Select Blood Group</option>
+                        <option value="A+">A+</option>
+                        <option value="A-">A-</option>
+                        <option value="B+">B+</option>
+                        <option value="B-">B-</option>
+                        <option value="AB+">AB+</option>
+                        <option value="AB-">AB-</option>
+                        <option value="O+">O+</option>
+                        <option value="O-">O-</option>
+                    </select>
+                    <button onclick="searchDonors()" class="search-btn">Search Donors</button>
+                </div>
+
+                <!-- Search Results -->
+                <div class="results-section" id="searchResults">
+                    <p class="no-results">Select a blood group and click search to find donors</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Emergency Modal -->
+    <div class="emergency-modal" id="emergencyModal">
+        <div class="emergency-content">
+            <div class="emergency-header">
+                <h2>🚨 Emergency Ambulance Numbers</h2>
+                <span class="close-emergency" onclick="closeEmergency()">&times;</span>
+            </div>
+            <div class="emergency-body" id="emergencyBody">
+                <p class="loading-text">Loading hospital information...</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js" defer></script>
+</body>
+</html>

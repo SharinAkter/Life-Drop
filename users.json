@@ -1,0 +1,19 @@
+[
+  {
+    "firstName": "Sharin",
+    "lastName": "Akter",
+    "email": "sharin@gmail.com",
+    "phone": "+8801614947380",
+    "bloodGroup": "O+",
+    "password": "123456"
+  },
+  {
+    "firstName": "Kotha",
+    "lastName": "Jahan",
+    "email": "Jahan@gmail.com",
+    "phone": "01614947380",
+    "bloodGroup": "B+",
+    "password": "123456"
+  }
+  
+]

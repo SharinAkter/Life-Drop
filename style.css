@@ -1,0 +1,590 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Body */
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to right, #e61212, #764ba2);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* ============ AUTH SECTION ============ */
+
+.main {
+    display: flex;
+    width: 900px;
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+}
+
+.left-side {
+    width: 50%;
+    background: white;
+    color: #dc2626;
+    padding: 50px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.logo {
+    width: 120px;
+    height: 120px;
+    margin-bottom: 20px;
+}
+
+.left-side h1 {
+    font-size: 40px;
+    margin-bottom: 15px;
+    color: #dc2626;
+}
+
+.left-side p {
+    font-size: 16px;
+    line-height: 1.5;
+    color: #666;
+}
+
+.right-side {
+    width: 50%;
+    padding: 50px;
+    display: flex;
+    align-items: center;
+}
+
+.form-box {
+    width: 100%;
+}
+
+.form-box h2 {
+    font-size: 30px;
+    margin-bottom: 30px;
+    color: #333;
+}
+
+.form-box input,
+.form-box select {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border: 2px solid #ddd;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+.form-box input:focus,
+.form-box select:focus {
+    border-color: #dc2626;
+    outline: none;
+}
+
+.form-box button {
+    width: 100%;
+    padding: 12px;
+    background: #dc2626;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-bottom: 15px;
+}
+
+.form-box button:hover {
+    background: #b91c1c;
+}
+
+.form-box p {
+    text-align: center;
+    color: #666;
+    font-size: 14px;
+}
+
+.form-box a {
+    color: #dc2626;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.form-box a:hover {
+    text-decoration: underline;
+}
+
+/* Emergency Button */
+.emergency-btn {
+    width: 100%;
+    padding: 12px;
+    background: #f59e0b !important;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-bottom: 15px;
+    font-weight: bold;
+}
+
+.emergency-btn:hover {
+    background: #d97706 !important;
+}
+
+/* ============ EMERGENCY MODAL ============ */
+
+.emergency-modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    justify-content: center;
+    align-items: center;
+}
+
+.emergency-content {
+    background-color: white;
+    border-radius: 15px;
+    width: 90%;
+    max-width: 900px;
+    max-height: 85vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+}
+
+.emergency-header {
+    background: linear-gradient(to right, #f59e0b, #d97706);
+    color: white;
+    padding: 20px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.emergency-header h2 {
+    margin: 0;
+    font-size: 24px;
+}
+
+.close-emergency {
+    font-size: 40px;
+    font-weight: bold;
+    color: white;
+    cursor: pointer;
+    line-height: 1;
+    transition: all 0.3s;
+}
+
+.close-emergency:hover {
+    transform: scale(1.1);
+}
+
+.emergency-body {
+    padding: 30px;
+    overflow-y: auto;
+    flex: 1;
+}
+
+.loading-text {
+    text-align: center;
+    color: #666;
+    padding: 40px;
+    font-size: 16px;
+}
+
+/* Hospital Cards */
+.hospital-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 20px;
+}
+
+.hospital-card {
+    background: #f9f9f9;
+    border: 2px solid #eee;
+    border-radius: 10px;
+    padding: 20px;
+    transition: all 0.3s;
+}
+
+.hospital-card:hover {
+    border-color: #f59e0b;
+    box-shadow: 0 5px 15px rgba(245, 158, 11, 0.2);
+    transform: translateY(-2px);
+}
+
+.hospital-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 10px;
+}
+
+.hospital-card h3 {
+    color: #333;
+    font-size: 18px;
+    margin: 0;
+    flex: 1;
+}
+
+.hospital-type {
+    background: #dc2626;
+    color: white;
+    padding: 4px 10px;
+    border-radius: 15px;
+    font-size: 12px;
+    font-weight: bold;
+    white-space: nowrap;
+    margin-left: 10px;
+}
+
+.hospital-location {
+    color: #666;
+    font-size: 14px;
+    margin: 10px 0 15px 0;
+}
+
+.ambulance-info {
+    background: white;
+    padding: 12px;
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 2px solid #f59e0b;
+}
+
+.ambulance-label {
+    color: #666;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.ambulance-number {
+    color: #f59e0b;
+    font-size: 18px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.ambulance-number:hover {
+    color: #d97706;
+    text-decoration: underline;
+}
+
+/* ============ DASHBOARD SECTION ============ */
+
+.dashboard {
+    width: 100%;
+    min-height: 100vh;
+    background: #f5f5f5;
+}
+
+.dashboard-header {
+    background: linear-gradient(to right, #dc2626, #b91c1c);
+    color: white;
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.dashboard-header h1 {
+    font-size: 28px;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.user-info span {
+    font-size: 16px;
+}
+
+.logout-btn {
+    padding: 10px 20px;
+    background: white;
+    color: #dc2626;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.logout-btn:hover {
+    background: #f0f0f0;
+}
+
+.export-btn {
+    padding: 10px 15px;
+    background: #22c55e;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.export-btn:hover {
+    background: #16a34a;
+}
+
+/* Tab Navigation */
+.tab-navigation {
+    display: flex;
+    background: white;
+    padding: 0 40px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.tab-btn {
+    padding: 15px 30px;
+    background: none;
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+    color: #666;
+    border-bottom: 3px solid transparent;
+    transition: all 0.3s;
+}
+
+.tab-btn:hover {
+    color: #dc2626;
+}
+
+.tab-btn.active {
+    color: #dc2626;
+    border-bottom-color: #dc2626;
+    font-weight: bold;
+}
+
+/* Tab Content */
+.tab-content {
+    padding: 40px;
+}
+
+.form-container {
+    background: white;
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.form-container h2 {
+    color: #333;
+    margin-bottom: 30px;
+    font-size: 24px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.form-grid input,
+.form-grid select {
+    padding: 12px;
+    border: 2px solid #ddd;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+.form-grid input:focus,
+.form-grid select:focus {
+    border-color: #dc2626;
+    outline: none;
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 15px;
+    background: #dc2626;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.submit-btn:hover {
+    background: #b91c1c;
+}
+
+/* Search Section */
+.search-section {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.search-section select {
+    flex: 1;
+    padding: 12px;
+    border: 2px solid #ddd;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+.search-section select:focus {
+    border-color: #dc2626;
+    outline: none;
+}
+
+.search-btn {
+    padding: 12px 30px;
+    background: #dc2626;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.search-btn:hover {
+    background: #b91c1c;
+}
+
+/* Results Section */
+.results-section {
+    margin-top: 20px;
+}
+
+.results-section h3 {
+    color: #333;
+    margin-bottom: 20px;
+    font-size: 18px;
+}
+
+.no-results {
+    text-align: center;
+    color: #666;
+    padding: 40px;
+    font-size: 16px;
+}
+
+/* Donor Cards */
+.donor-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.donor-card {
+    background: #f9f9f9;
+    border: 1px solid #eee;
+    border-radius: 10px;
+    padding: 20px;
+    position: relative;
+}
+
+.donor-card h4 {
+    color: #333;
+    font-size: 18px;
+    margin-bottom: 15px;
+    margin-top: 10px;
+}
+
+.donor-card p {
+    color: #666;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.donor-card p strong {
+    color: #333;
+}
+
+.blood-badge {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: #dc2626;
+    color: white;
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+/* ============ RESPONSIVE ============ */
+
+@media (max-width: 768px) {
+    .main {
+        flex-direction: column;
+        width: 90%;
+    }
+    
+    .left-side,
+    .right-side {
+        width: 100%;
+        padding: 30px;
+    }
+    
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .search-section {
+        flex-direction: column;
+    }
+    
+    .tab-navigation {
+        padding: 0 20px;
+    }
+    
+    .tab-btn {
+        padding: 15px;
+        font-size: 14px;
+    }
+    
+    .tab-content {
+        padding: 20px;
+    }
+    
+    .form-container {
+        padding: 20px;
+    }
+    
+    .dashboard-header {
+        padding: 15px 20px;
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .hospital-list {
+        grid-template-columns: 1fr;
+    }
+    
+    .emergency-content {
+        width: 95%;
+        max-height: 90vh;
+    }
+    
+    .emergency-body {
+        padding: 20px;
+    }
+}
